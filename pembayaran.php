@@ -1,0 +1,9 @@
+<?php require '../config.php';auth('penyewa');$u=$_SESSION['u']['id_user'];
+if(isset($_GET['bayar'])){$t=q("SELECT t.* FROM tagihan t JOIN pesanan p USING(id_pesanan) WHERE t.id_tagihan=? AND p.id_user=?",[$_GET['bayar'],$u])[0];$rk=q("SELECT * FROM rekening")[0];
+if($_POST){q("INSERT INTO pembayaran(id_tagihan,metode,tgl_bayar,bukti) VALUES(?,?,?,?)",[$t['id_tagihan'],$_POST['metode'],$_POST['tgl'],up('bukti')]);q("UPDATE tagihan SET status='menunggu' WHERE id_tagihan=?",[$t['id_tagihan']]);header('Location: pembayaran.php');exit;}
+top('Upload Bukti Pembayaran','penyewa');?>
+<div class=two><div class=card>Periode: <?=e($t['periode'])?><br>Jumlah: <?=rp($t['jumlah'])?><br>Jatuh tempo: <?=$t['jatuh_tempo']?><hr><b>Rekening tujuan</b><br>Bank: <?=e($rk['bank'])?><br>No Rekening: <?=e($rk['no_rekening'])?><br>Atas nama: <?=e($rk['atas_nama'])?></div>
+<form class=card method=post enctype=multipart/form-data><label>Metode bayar</label><select name=metode><option>Transfer Bank<option>E-Wallet</select><label>Tanggal bayar</label><input type=date name=tgl required><label>Bukti transfer (JPG/PNG)</label><input type=file name=bukti accept="image/*" required>
+<a class=btn href="pembayaran.php">Batal</a> <button class=p>Kirim bukti</button></form></div><?php bottom();exit;}
+$rows=q("SELECT t.*,k.nama_kamar FROM tagihan t JOIN pesanan p USING(id_pesanan) JOIN kamar k USING(id_kamar) WHERE p.id_user=? ORDER BY t.jatuh_tempo",[$u]);top('Pembayaran','penyewa');?>
+<table><tr><th>Kamar<th>Periode<th>Jatuh tempo<th>Jumlah<th>Status<th>Aksi</tr><?php foreach($rows as $r)echo "<tr><td>".e($r['nama_kamar'])."<td>".e($r['periode'])."<td>$r[jatuh_tempo]<td>".rp($r['jumlah'])."<td>".b($r['status'])."<td>".($r['status']=='belum'?"<a class='btn s' href='?bayar=$r[id_tagihan]'>Bayar</a>":'-')?></table><?php bottom();
