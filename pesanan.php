@@ -1,2 +1,0 @@
-<?php require '../config.php';auth('penyewa');$rows=q("SELECT p.*,k.nama_kamar FROM pesanan p JOIN kamar k USING(id_kamar) WHERE id_user=? ORDER BY id_pesanan DESC",[$_SESSION['u']['id_user']]);top('Pesanan Saya','penyewa');?>
-<table><tr><th>No<th>Kamar<th>Tgl pesan<th>Status<th>Aksi</tr><?php foreach($rows as $i=>$r)echo "<tr><td>".($i+1)."<td>".e($r['nama_kamar'])."<td>$r[tgl_pesan]<td>".b($r['status'])."<td><a class='btn s' href='kamar_detail.php?id=$r[id_kamar]'>Lihat</a>"?></table><?php bottom();
