@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+/* Catatan: url() di CSS dihitung dari lokasi style.css (folder roomrent), jadi cukup 'assets/bg-kos.jpg' */
+:root{--ink:#1C1917;--mut:#57534E;--line:rgba(231,229,228,.8);--pri:#B45309;--pri-d:#9A3E07;--terra:#C2410C;--sage:#3F6212;--sand:#FEF3C7;--ivory:#FAFAF9;--glass:rgba(255,255,255,.95);--sh:0 10px 30px rgba(0,0,0,.15)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ivory);font:14.5px/1.6 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#292524}
+body.app{background:linear-gradient(135deg,rgba(28,25,23,.72),rgba(41,37,36,.65)),url('assets/bg-kos.jpg') center/cover no-repeat,url('https://unsplash.com/photos/DoTKoAC5hqg/download?force=true&w=1800') center/cover no-repeat,#292524;background-attachment:fixed}
+h1,h2,h3,h4,h5,h6,.logo{font-family:'Bricolage Grotesque','Manrope',sans-serif;letter-spacing:-.02em}
+.card,table,.btn,button,input,select,textarea,aside,header{font-family:'Manrope',system-ui,sans-serif}
+.stat b{letter-spacing:-.02em}
+h1{font-size:1.7rem;font-weight:800;margin:0 0 20px;text-shadow:0 2px 10px rgba(0,0,0,.35)}h2{font-size:1.15rem;font-weight:700;margin:30px 0 14px}
+a{color:var(--pri)}section>a,section>p a{color:#FDE68A}p{margin:0 0 12px}hr{border:0;border-top:1px solid #E7E5E4;margin:14px 0}
+.card,table,.card label,.card p{color:var(--ink)}
+/* tombol */
+.btn,button{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border:1px solid #E7E5E4;border-radius:8px;padding:9px 18px;font:500 14px 'Manrope',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:all .2s ease}
+.btn:hover,button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.btn.p,button.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.p:hover,button.p:hover{background:var(--pri-d);border-color:var(--pri-d)}
+.btn.s{padding:4px 12px;font-size:12.5px;border-radius:6px;box-shadow:none;color:#92400E;border-color:#FDE68A;background:#FFFBEB}.btn.s:hover{background:var(--sand)}
+/* form */
+label{display:block;font-weight:600;font-size:13px;color:#44403C;margin-bottom:2px}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid #E7E5E4;border-radius:8px;background:#fff;color:var(--ink);font:inherit;margin:4px 0 14px;transition:all .2s ease}
+input::placeholder{color:#A8A29E}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(180,83,9,.18)}
+input[type=file]{padding:8px 10px;background:#FAFAF9}textarea{min-height:90px}
+/* layout */
+.app{display:flex;min-height:100vh}
+aside{width:250px;flex:none;background:rgba(28,25,23,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-right:1px solid rgba(255,255,255,.08);padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font-size:1.4rem;font-weight:800;color:var(--pri);margin:0 8px 28px}aside .logo{color:var(--ivory)}
+nav{display:flex;flex-direction:column;gap:4px;flex:1}
+aside a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#D6D3D1;font-weight:500;padding:10px 14px;border-radius:10px;transition:all .2s ease}
+aside a i{font-size:1.1rem}aside a:hover{background:rgba(255,255,255,.09);color:var(--ivory)}
+aside a.on{background:var(--pri);color:#fff;font-weight:600}
+aside a.out{color:#FCA5A5}aside a.out:hover{background:rgba(220,38,38,.15)}
+main{flex:1;min-width:0}
+header{background:rgba(28,25,23,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);padding:14px 32px;text-align:right;color:var(--ivory);font-weight:500;position:sticky;top:0;z-index:5}
+header i{font-size:1.3rem;vertical-align:middle;margin-right:6px;color:#FBBF24}
+section{padding:32px;overflow-x:auto}
+/* banner welcome */
+.welcome{min-height:160px;border-radius:16px;padding:28px 32px;display:flex;align-items:flex-end;margin-bottom:24px;box-shadow:var(--sh);background:linear-gradient(90deg,rgba(28,25,23,.78),rgba(28,25,23,.2)),url('assets/bg-kos.jpg') center/cover no-repeat,url('https://unsplash.com/photos/nb04de6m0rM/download?force=true&w=1400') center/cover no-repeat,#44403C}
+.welcome small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.welcome h2{margin:2px 0 4px;font-size:1.6rem}.welcome p{margin:0;opacity:.9}
+/* kartu */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;margin:0 0 24px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.grid .card{transition:all .2s ease}.grid .card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.stat i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sand);color:var(--pri);font-size:1.25rem;margin-bottom:14px}
+.stat:nth-child(2) i{background:#ECFCCB;color:var(--sage)}.stat:nth-child(3) i{background:#FFEDD5;color:var(--terra)}.stat:nth-child(4) i{background:#DCFCE7;color:#15803D}
+.stat b{display:block;font:800 1.6rem 'Bricolage Grotesque',sans-serif;color:var(--ink)}.stat span{color:var(--mut);font-size:13px}
+.ph{width:100%;height:150px;object-fit:cover;border-radius:12px;background:linear-gradient(135deg,#E7E5E4,#D6D3D1);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;margin-bottom:12px}
+.two>div>.ph{height:340px;border-radius:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* tabel */
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh);margin-bottom:8px}
+th{background:#F5F5F4;color:var(--mut);font:600 12px 'Manrope',sans-serif;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:14px 16px}
+td{padding:16px;border-top:1px solid #F5F5F4;vertical-align:middle}tr:hover td{background:#FAFAF9}
+/* badge */
+.b{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#F5F5F4;color:var(--mut);text-transform:capitalize}
+.b::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b.tersedia,.b.lunas,.b.disetujui{background:#DCFCE7;color:#166534}
+.b.menunggu,.b.belum{background:#FEF3C7;color:#92400E}
+.b.terisi,.b.ditolak{background:#FBE3DC;color:#9F2D12}
+/* progress & tab */
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C2410C,#F59E0B);transition:width .6s ease}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.tabs a{padding:6px 16px;border:1px solid transparent;border-radius:999px;background:rgba(255,255,255,.9);color:var(--mut);text-decoration:none;font-weight:500;transition:all .2s ease}
+.tabs a:hover{color:var(--pri)}.tabs a.on{background:var(--pri);color:#fff}
+.err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+/* login & register */
+.split{min-height:100vh;display:grid;place-items:center;padding:32px;background:linear-gradient(rgba(15,23,42,.58),rgba(15,23,42,.68)),url('assets/bg-kos.jpg') center/cover no-repeat,url('https://unsplash.com/photos/DoTKoAC5hqg/download?force=true&w=1600') center/cover no-repeat,#1E293B}
+.side{display:none}.formwrap{width:100%;max-width:420px}
+.formwrap .card{padding:36px;border:0;box-shadow:0 20px 40px rgba(0,0,0,.25)}.formwrap .logo{margin:0 0 4px}.formwrap button{width:100%;justify-content:center;padding:11px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:760px){.app{flex-direction:column}aside{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.logo{margin:0 12px 0 0}nav{flex-direction:row;flex-wrap:wrap}header{position:static}section{padding:20px 16px}}
+ 
